@@ -1,6 +1,6 @@
 # 运行和复现 FactoryMind
 
-[项目首页](README.md) · [架构](docs/architecture.md) · [样例数据](docs/data.md) · [评测口径](docs/results.md)
+[项目首页](README.md) · [在线交互回放](https://e9uuleus.github.io/FactoryMind/) · [架构](docs/architecture.md) · [样例数据](docs/data.md) · [评测口径](docs/results.md)
 
 ## Docker 运行
 

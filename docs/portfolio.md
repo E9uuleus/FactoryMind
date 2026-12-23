@@ -1,6 +1,6 @@
 # FactoryMind · 制造业多智能体生产分析工作台
 
-[项目首页](../README.md) · [演示录像](demo/demo.mp4) · [架构与代码](architecture.md) · [实验数据](results.md)
+[GitHub 源码](https://github.com/E9uuleus/FactoryMind) · [在线交互回放](https://e9uuleus.github.io/FactoryMind/) · [62 秒演示录像](https://e9uuleus.github.io/FactoryMind/demo.mp4) · [架构与代码](architecture.md) · [实验数据](results.md)
 
 ## 项目经历
 
@@ -11,6 +11,8 @@
 - 在 50 道固定题上对照单 Agent、串行角色与并行角色。三组在修复后的已知题回归均为 50/50。本机 CPU 系列减产复验中，3 题各跑 3 次，串行到并行的报告中位用时从 9.48 秒降至 5.99 秒。
 
 ## 现场演示
+
+在线用预设操作回放。需要现场输入问题、演示实际调度或查看日志时，按[本机运行说明](../README_ZH.md)启动 Docker 工作台。
 
 1. 先点「班次对账」，展示 200 件计划缺口。点击 79.44%，指出总 OEE 的来源与平均单机 OEE 的区别。
 2. 追问「哪台减产最多」，点开 DM-02 的两日数据。区分少于计划和低于前一天，解释为什么告警排行无法证明原因。

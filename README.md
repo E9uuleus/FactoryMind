@@ -1,12 +1,16 @@
 # FactoryMind
 
-**制造业生产分析工作台** · 从班次缺口追到设备、告警和单件检测记录。
+**制造业多智能体生产分析工作台** · 从班次缺口追到设备、告警和单件检测记录。
+
+**[在线交互回放](https://e9uuleus.github.io/FactoryMind/)** · [观看 62 秒演示](https://e9uuleus.github.io/FactoryMind/demo.mp4) · [GitHub 源码](https://github.com/E9uuleus/FactoryMind) · [执行架构](docs/architecture.md) · [实验与失败复盘](docs/results.md)
 
 昨天一班比计划少做了 200 件，哪台设备比前一个工作日减产最多？点击差值就能核对两天的读数。告警查询超时后，已核验的产量仍可交付，原因保留为未知。
 
-[演示录像 · 62 秒](docs/demo/demo.mp4) · [三条使用路径](#try) · [执行架构](docs/architecture.md) · [实验与失败复盘](docs/results.md) · [CountBot 来源](NOTICE.md)
+在线选「班次对账」再点「追问哪台减产最多」，可查看两天的原始证据。浏览器只播放预先录制的合成任务。要输入自己的问题、运行 Python 工具和调度器，请在本机启动工作台。
 
 ```sh
+git clone https://github.com/E9uuleus/FactoryMind.git
+cd FactoryMind
 docker compose up --build -d --wait
 ```
 
@@ -25,7 +29,7 @@ docker compose up --build -d --wait
 | 选「异常演示 → 告警查询超时」，展开步骤再重试 | 第一次查询和自动重试均失败。原报告只保留生产结果，手动重试新建一轮，恢复告警排行 |
 | 选「单件追溯 → 按编号追溯」 | 同一个 DEMO-P07 有两次过站。10.4 mm 和 10 mm 分别对应 NOK、OK。按结果自然日查，不推断夜班或整件放行 |
 
-[合成数据与口径](docs/data.md) · [开发、复现及停止服务](README_ZH.md) · [项目贡献](docs/portfolio.md)
+[合成数据与口径](docs/data.md) · [开发、复现及停止服务](README_ZH.md) · [项目贡献](docs/portfolio.md) · [仓库内录像](docs/demo/demo.mp4)
 
 ## 如何选择执行方式
 
