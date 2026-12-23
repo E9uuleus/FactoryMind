@@ -1,0 +1,272 @@
+{
+  "artifacts": {
+    "failures.jsonl": "bfdbbc67d35ef9b3b21f09d3ce1884de3b893b02817be3c3679e2f881bd44e6a",
+    "metrics.json": "6cbbf5b5609f4bc21dfa90bd7471320dd4118e7398eabd9a5a60fe5e42270967",
+    "results.jsonl": "2748ca6ecd021bf3ac5af900a3e7c2e361d9a339ef88daab0dfbcf7bdcca78ae",
+    "summary.md": "ddda71347286f595b67e1dce98399381e9c6060c432cd1741e2dd31ee0e55598"
+  },
+  "baseline": "retest",
+  "cases": 50,
+  "evidence": {
+    "confirmation/manifest.json": "47ce41bbd4d3a61fe14da9af5f33443237fc2077b23c3bb89c406322c8062d9d",
+    "countbot.json": "d531551f671cd2ed615e9a70905b5dd3c469b811c9bb8de1b4e181f9c66436e3",
+    "routes.jsonl": "990b604728a183da2841c6b2e2d49f8986546ee8628c92dd4115c699dac814ad",
+    "versions/first-to-retest.patch": "dc89d06e23ac83cabee5cd82abc95edeb99b656f4526074dd4c450c4121454b9",
+    "versions/retest-to-routing.patch": "8256ab1f1ffa0f6a3fe414e6a06f6bdf77adef27732d75b3d863b2d75c9560c9",
+    "versions/s6-to-first.patch": "769d39565910d12b0514b8434665b8d6faf2911d2d06ae21c578c4a58ad38e6b"
+  },
+  "groups": {
+    "context": {
+      "code": {
+        "backend": "a30bd3dc662849b785a1f5f0e12725ceb4bd66a4c8c638bc85f1714b8cbfbab8",
+        "fixture": "8bef37d762811bc84a31c0d08af72b94b86a744522a75391f529f1e83b58558b",
+        "grader": "b5434fccb73d1eb48e397ee25ec79e5f28485378aeccb5fb340f01219eacd3f5",
+        "prompt": "7ee1a0aebcad359563f44564f0c9d4fd47235e716005b35e59c1dc21a95588ae",
+        "requirements": "1eeffc53952381a73ddb2171e85ac5fec7b58cf74094be3750fa060a59b5dc79",
+        "runner": "d0706aedea007959f0dd6082c989793d94446b9d1e6dbdd8de0d86c627c55e22"
+      },
+      "count": 18,
+      "end_utc": "2026-12-23T02:53:11.431+00:00",
+      "group": "context",
+      "inputs": {
+        "contracts/s7/protocol.json": "934ca55ceac938ea6610f2ee1a14b44dc2dd1376256137d1a10054bd67cfda83",
+        "evals/s7_cases.jsonl": "32a06ca96946e6926f3a21951b3276ee98c4d3f2e164b643c468b89846620896",
+        "evals/s7_manifest.json": "a38da2cdc7ff99b3a61a9e583af1ce160ea959e5182a35ba87546f650bf4f23c"
+      },
+      "mode": "live",
+      "model": "qwen2.5-1.5b-instruct-q4km",
+      "packages": {
+        "fastapi": "0.136.1",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.3",
+        "sqlalchemy": "2.0.49"
+      },
+      "platform": "Windows-AMD64",
+      "python": "3.12.10",
+      "sha256": "ede63c44986d1abbeb6eb8d802ed0654ad2c30e5615a84343c8d2a8b3e763f31",
+      "start_utc": "2026-12-23T02:52:18.920+00:00",
+      "upstream": "ccdeb13cdce6be2252a364e899d5969f42633cb4"
+    },
+    "initial": {
+      "code": {
+        "backend": "d24711db47d6f0ba9c1d4ff8a69195ad3930f62981aef192ea5cda3819174c1a",
+        "fixture": "8bef37d762811bc84a31c0d08af72b94b86a744522a75391f529f1e83b58558b",
+        "grader": "b5434fccb73d1eb48e397ee25ec79e5f28485378aeccb5fb340f01219eacd3f5",
+        "prompt": "8123ee9a7005d0dfd1b4455b5ba9c09c6acce4833b5edafc563d27f9312ef0cb",
+        "requirements": "1eeffc53952381a73ddb2171e85ac5fec7b58cf74094be3750fa060a59b5dc79",
+        "runner": "d0706aedea007959f0dd6082c989793d94446b9d1e6dbdd8de0d86c627c55e22"
+      },
+      "count": 120,
+      "end_utc": "2026-12-23T02:41:23.595+00:00",
+      "group": "initial",
+      "inputs": {
+        "contracts/s7/protocol.json": "934ca55ceac938ea6610f2ee1a14b44dc2dd1376256137d1a10054bd67cfda83",
+        "evals/s7_cases.jsonl": "32a06ca96946e6926f3a21951b3276ee98c4d3f2e164b643c468b89846620896",
+        "evals/s7_manifest.json": "a38da2cdc7ff99b3a61a9e583af1ce160ea959e5182a35ba87546f650bf4f23c"
+      },
+      "mode": "replay",
+      "model": "FM-001-A.1",
+      "packages": {
+        "fastapi": "0.136.1",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.3",
+        "sqlalchemy": "2.0.49"
+      },
+      "platform": "Windows-AMD64",
+      "python": "3.12.10",
+      "sha256": "71dc8f67b75a6952c9624c4a2b10636ddc1e870249d89d8856aa7635bb6c10b8",
+      "start_utc": "2026-12-23T02:41:15.989+00:00",
+      "upstream": "ccdeb13cdce6be2252a364e899d5969f42633cb4"
+    },
+    "live": {
+      "code": {
+        "backend": "a30bd3dc662849b785a1f5f0e12725ceb4bd66a4c8c638bc85f1714b8cbfbab8",
+        "fixture": "8bef37d762811bc84a31c0d08af72b94b86a744522a75391f529f1e83b58558b",
+        "grader": "b5434fccb73d1eb48e397ee25ec79e5f28485378aeccb5fb340f01219eacd3f5",
+        "prompt": "7ee1a0aebcad359563f44564f0c9d4fd47235e716005b35e59c1dc21a95588ae",
+        "requirements": "1eeffc53952381a73ddb2171e85ac5fec7b58cf74094be3750fa060a59b5dc79",
+        "runner": "d0706aedea007959f0dd6082c989793d94446b9d1e6dbdd8de0d86c627c55e22"
+      },
+      "count": 108,
+      "end_utc": "2026-12-23T02:52:16.475+00:00",
+      "group": "live",
+      "inputs": {
+        "contracts/s7/protocol.json": "934ca55ceac938ea6610f2ee1a14b44dc2dd1376256137d1a10054bd67cfda83",
+        "evals/s7_cases.jsonl": "32a06ca96946e6926f3a21951b3276ee98c4d3f2e164b643c468b89846620896",
+        "evals/s7_manifest.json": "a38da2cdc7ff99b3a61a9e583af1ce160ea959e5182a35ba87546f650bf4f23c"
+      },
+      "mode": "live",
+      "model": "qwen2.5-1.5b-instruct-q4km",
+      "packages": {
+        "fastapi": "0.136.1",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.3",
+        "sqlalchemy": "2.0.49"
+      },
+      "platform": "Windows-AMD64",
+      "python": "3.12.10",
+      "sha256": "e07f41c62cfc70d1af3fce955be1fd10d426071d33f00bfaa7df0abc3c0d2a60",
+      "start_utc": "2026-12-23T02:44:50.438+00:00",
+      "upstream": "ccdeb13cdce6be2252a364e899d5969f42633cb4"
+    },
+    "replay": {
+      "code": {
+        "backend": "401773e05fe583fcae7b9f2a87bd2c4ad3e2835cf7b125f70c0b6884f6a71411",
+        "fixture": "8bef37d762811bc84a31c0d08af72b94b86a744522a75391f529f1e83b58558b",
+        "grader": "b5434fccb73d1eb48e397ee25ec79e5f28485378aeccb5fb340f01219eacd3f5",
+        "prompt": "7ee1a0aebcad359563f44564f0c9d4fd47235e716005b35e59c1dc21a95588ae",
+        "requirements": "1eeffc53952381a73ddb2171e85ac5fec7b58cf74094be3750fa060a59b5dc79",
+        "runner": "d0706aedea007959f0dd6082c989793d94446b9d1e6dbdd8de0d86c627c55e22"
+      },
+      "count": 150,
+      "end_utc": "2026-12-23T02:41:25.689+00:00",
+      "group": "replay",
+      "inputs": {
+        "contracts/s7/protocol.json": "934ca55ceac938ea6610f2ee1a14b44dc2dd1376256137d1a10054bd67cfda83",
+        "evals/s7_cases.jsonl": "32a06ca96946e6926f3a21951b3276ee98c4d3f2e164b643c468b89846620896",
+        "evals/s7_manifest.json": "a38da2cdc7ff99b3a61a9e583af1ce160ea959e5182a35ba87546f650bf4f23c"
+      },
+      "mode": "replay",
+      "model": "FM-001-A.1",
+      "packages": {
+        "fastapi": "0.136.1",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.3",
+        "sqlalchemy": "2.0.49"
+      },
+      "platform": "Windows-AMD64",
+      "python": "3.12.10",
+      "sha256": "863418d34bfa911ab9227427c756aa67a86c46aa886acb9bf816b1fda8432316",
+      "start_utc": "2026-12-23T02:41:15.985+00:00",
+      "upstream": "ccdeb13cdce6be2252a364e899d5969f42633cb4"
+    },
+    "retest": {
+      "code": {
+        "backend": "a30bd3dc662849b785a1f5f0e12725ceb4bd66a4c8c638bc85f1714b8cbfbab8",
+        "fixture": "8bef37d762811bc84a31c0d08af72b94b86a744522a75391f529f1e83b58558b",
+        "grader": "b5434fccb73d1eb48e397ee25ec79e5f28485378aeccb5fb340f01219eacd3f5",
+        "prompt": "7ee1a0aebcad359563f44564f0c9d4fd47235e716005b35e59c1dc21a95588ae",
+        "requirements": "1eeffc53952381a73ddb2171e85ac5fec7b58cf74094be3750fa060a59b5dc79",
+        "runner": "d0706aedea007959f0dd6082c989793d94446b9d1e6dbdd8de0d86c627c55e22"
+      },
+      "count": 150,
+      "end_utc": "2026-12-23T02:44:19.533+00:00",
+      "group": "retest",
+      "inputs": {
+        "contracts/s7/protocol.json": "934ca55ceac938ea6610f2ee1a14b44dc2dd1376256137d1a10054bd67cfda83",
+        "evals/s7_cases.jsonl": "32a06ca96946e6926f3a21951b3276ee98c4d3f2e164b643c468b89846620896",
+        "evals/s7_manifest.json": "a38da2cdc7ff99b3a61a9e583af1ce160ea959e5182a35ba87546f650bf4f23c"
+      },
+      "mode": "replay",
+      "model": "FM-001-A.1",
+      "packages": {
+        "fastapi": "0.136.1",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.3",
+        "sqlalchemy": "2.0.49"
+      },
+      "platform": "Windows-AMD64",
+      "python": "3.12.10",
+      "sha256": "88bcf918bdce066dcdb22dafd0732a6681ed88357fd51f7fe11a3fa06525e61e",
+      "start_utc": "2026-12-23T02:44:10.597+00:00",
+      "upstream": "ccdeb13cdce6be2252a364e899d5969f42633cb4"
+    }
+  },
+  "protocol": {
+    "calendar": {
+      "2026-06-02": "2026-06-01"
+    },
+    "clock": "2026-06-03T10:00:00+08:00",
+    "clock_change": {
+      "AL-09": "empty calendar",
+      "CT-05": "2026-06-04"
+    },
+    "data": "FM-001@1.1 + isolated S7 overrides",
+    "definitions": "evals/s7_manifest.json",
+    "live": {
+      "batches": [
+        "ABC",
+        "BCA",
+        "CAB"
+      ],
+      "context": [
+        "CT-01",
+        "CT-02",
+        "CT-05"
+      ],
+      "context_max_messages": 8,
+      "context_order": [
+        "full,cropped",
+        "cropped,full",
+        "full,cropped"
+      ],
+      "context_pairs": 12,
+      "context_variant": "A",
+      "cost": null,
+      "engine": "llama.cpp b13604 win-cpu-x64",
+      "model": "qwen2.5-1.5b-instruct-q4km",
+      "parameters": "--offline --no-webui -c 24576 -t 4 --parallel 3 --jinja --temp 0 --seed 42",
+      "sample": {
+        "U1": [
+          "PR-02",
+          "PR-04",
+          "PR-07"
+        ],
+        "U2-device": [
+          "AL-03",
+          "AL-08",
+          "FL-02"
+        ],
+        "U2-series": [
+          "AL-01",
+          "AL-02",
+          "AL-07"
+        ],
+        "U3": [
+          "TR-01",
+          "TR-02",
+          "TR-05"
+        ]
+      },
+      "server_zip_sha256": "93bcd6979ef190fe4b42358e9bb2fdd2f46a9472ca67c5bf060ec00e883bd51c",
+      "weight_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    "per_run": {
+      "max_model_requests": 8,
+      "max_output_tokens": 512,
+      "max_parallel_nodes": {
+        "A": 1,
+        "B": 1,
+        "C": 3
+      },
+      "max_tokens": 131072,
+      "max_tool_attempts": 12,
+      "temperature": 0,
+      "timeout_seconds": 120,
+      "tool_timeout_seconds": 30
+    },
+    "policy": {
+      "latency": "RunContext start to report_ready and terminal, nearest-rank milliseconds. Unreported usage and monetary costs stay null.",
+      "numeric": "Count int or float structured claims once per result. Exclude booleans/null. Match source response, run, scope, units, formula inputs and rederive.",
+      "query": "Only cases requiring reads. Compare necessary tools and all requested scopes against declared scenarios. No fixed order except dependencies and page offsets.",
+      "selection": "Evaluate matched groups only. Prefer the simpler route unless a candidate passes every run with full metering, has no reliability violation, wins each case median, wins at least 7 of 9 paired trials by time, and lowers the group median by at least 10% without higher group median tokens. C must also improve over B under those rules with identical facts. No extrapolation beyond tested plans and local configuration.",
+      "stages": "No tuning on holdout. Keep dev before fixes. Record first final pass including failures and label any later retest."
+    },
+    "replay": {
+      "final": "all",
+      "initial": "dev",
+      "repetitions": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "source": "evals/s7_cases.jsonl",
+    "version": "FM-001-S7.1"
+  },
+  "scoring": "0e36e66a7da5b1110428df51c07486926d51d8da9fd88e08b4db7923d6f11eb4",
+  "trials": 546,
+  "upstream": "ccdeb13cdce6be2252a364e899d5969f42633cb4",
+  "version": "FM-001-S7.1"
+}

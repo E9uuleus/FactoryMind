@@ -1,0 +1,250 @@
+{
+  "context": {},
+  "groups": {
+    "replay": {
+      "A": {
+        "attempts": 64,
+        "correct": 39,
+        "failures": {},
+        "independent": 50,
+        "not_run": 0,
+        "numeric": 656,
+        "passed": 50,
+        "queries": 39,
+        "requests": 98,
+        "retries": 3,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "budget_exhausted": 1,
+          "cancelled": 1,
+          "clarify": 4,
+          "completed": 32,
+          "denied": 2,
+          "failed": 3,
+          "interrupted": 1,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tools": 62,
+        "trials": 50,
+        "verified": 656
+      },
+      "B": {
+        "attempts": 64,
+        "correct": 39,
+        "failures": {},
+        "independent": 50,
+        "not_run": 0,
+        "numeric": 656,
+        "passed": 50,
+        "queries": 39,
+        "requests": 62,
+        "retries": 3,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "budget_exhausted": 1,
+          "cancelled": 1,
+          "clarify": 4,
+          "completed": 32,
+          "denied": 2,
+          "failed": 3,
+          "interrupted": 1,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tools": 62,
+        "trials": 50,
+        "verified": 656
+      },
+      "C": {
+        "attempts": 64,
+        "correct": 39,
+        "failures": {},
+        "independent": 50,
+        "not_run": 0,
+        "numeric": 656,
+        "passed": 50,
+        "queries": 39,
+        "requests": 62,
+        "retries": 3,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "budget_exhausted": 1,
+          "cancelled": 1,
+          "clarify": 4,
+          "completed": 32,
+          "denied": 2,
+          "failed": 3,
+          "interrupted": 1,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tools": 62,
+        "trials": 50,
+        "verified": 656
+      }
+    }
+  },
+  "routes": {},
+  "splits": {
+    "replay": {
+      "dev": {
+        "A": {
+          "attempts": 56,
+          "correct": 33,
+          "failures": {},
+          "independent": 40,
+          "not_run": 0,
+          "numeric": 567,
+          "passed": 40,
+          "queries": 33,
+          "requests": 82,
+          "retries": 3,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "cancelled": 1,
+            "clarify": 2,
+            "completed": 26,
+            "denied": 2,
+            "failed": 3,
+            "partial": 6
+          },
+          "timed_out": 0,
+          "tools": 53,
+          "trials": 40,
+          "verified": 567
+        },
+        "B": {
+          "attempts": 56,
+          "correct": 33,
+          "failures": {},
+          "independent": 40,
+          "not_run": 0,
+          "numeric": 567,
+          "passed": 40,
+          "queries": 33,
+          "requests": 52,
+          "retries": 3,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "cancelled": 1,
+            "clarify": 2,
+            "completed": 26,
+            "denied": 2,
+            "failed": 3,
+            "partial": 6
+          },
+          "timed_out": 0,
+          "tools": 53,
+          "trials": 40,
+          "verified": 567
+        },
+        "C": {
+          "attempts": 56,
+          "correct": 33,
+          "failures": {},
+          "independent": 40,
+          "not_run": 0,
+          "numeric": 567,
+          "passed": 40,
+          "queries": 33,
+          "requests": 52,
+          "retries": 3,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "cancelled": 1,
+            "clarify": 2,
+            "completed": 26,
+            "denied": 2,
+            "failed": 3,
+            "partial": 6
+          },
+          "timed_out": 0,
+          "tools": 53,
+          "trials": 40,
+          "verified": 567
+        }
+      },
+      "holdout": {
+        "A": {
+          "attempts": 8,
+          "correct": 6,
+          "failures": {},
+          "independent": 10,
+          "not_run": 0,
+          "numeric": 89,
+          "passed": 10,
+          "queries": 6,
+          "requests": 16,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "budget_exhausted": 1,
+            "clarify": 2,
+            "completed": 6,
+            "interrupted": 1
+          },
+          "timed_out": 0,
+          "tools": 9,
+          "trials": 10,
+          "verified": 89
+        },
+        "B": {
+          "attempts": 8,
+          "correct": 6,
+          "failures": {},
+          "independent": 10,
+          "not_run": 0,
+          "numeric": 89,
+          "passed": 10,
+          "queries": 6,
+          "requests": 10,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "budget_exhausted": 1,
+            "clarify": 2,
+            "completed": 6,
+            "interrupted": 1
+          },
+          "timed_out": 0,
+          "tools": 9,
+          "trials": 10,
+          "verified": 89
+        },
+        "C": {
+          "attempts": 8,
+          "correct": 6,
+          "failures": {},
+          "independent": 10,
+          "not_run": 0,
+          "numeric": 89,
+          "passed": 10,
+          "queries": 6,
+          "requests": 10,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "budget_exhausted": 1,
+            "clarify": 2,
+            "completed": 6,
+            "interrupted": 1
+          },
+          "timed_out": 0,
+          "tools": 9,
+          "trials": 10,
+          "verified": 89
+        }
+      }
+    }
+  }
+}

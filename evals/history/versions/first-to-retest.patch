@@ -1,0 +1,251 @@
+diff --git a/backend/modules/manufacturing/claims.py b/backend/modules/manufacturing/claims.py
+--- a/backend/modules/manufacturing/claims.py
++++ b/backend/modules/manufacturing/claims.py
+@@ -56,7 +56,14 @@
+     if metric in {"part_delta", "oee_delta"}:
+         before, after = inputs
+         key = "part_count" if metric == "part_delta" else "oee_rate"
+-        _pair(before, after, (key, key), across_days=True)
++        if before.tool == "production_trend":
++            if (metric != "part_delta" or before.metric != key or after.metric != key or after.tool != before.tool
++                    or after.source != before.source or before.scope != after.scope
++                    or before.unit != "件" or before.unit != after.unit or before.subject >= after.subject
++                    or before.subject != before.scope["startDate"] or after.subject != before.scope["endDate"]):
++                raise ValueError("趋势首尾必须是同一范围内的起止工作日")
++        else:
++            _pair(before, after, (key, key), across_days=True)
+         if metric == "part_delta":
+             return after.value - before.value, "件", "current.partCount - previous.partCount"
+         change = (
+@@ -140,10 +147,10 @@
+                     or (e.subject or "合计") != claim.subject for e in inputs
+                 ):
+                     raise ValueError("产量结论与设备不符")
+-            if claim.section == "trend" and any(
+-                e.tool != "production_trend" or e.subject != claim.subject for e in inputs
+-            ):
+-                raise ValueError("趋势日期与证据不符")
++            if claim.section == "trend":
++                endpoint = claim.kind == "derived" and claim.subject == "首尾" and claim.metric == "part_delta"
++                if any(e.tool != "production_trend" or (not endpoint and e.subject != claim.subject) for e in inputs):
++                    raise ValueError("趋势日期与证据不符")
+             if claim.section == "alarms" and any(
+                 e.tool != "alarm_summary" or e.subject != claim.subject.rsplit(" #", 1)[0] for e in inputs
+             ):
+diff --git a/backend/modules/manufacturing/dialogue.py b/backend/modules/manufacturing/dialogue.py
+--- a/backend/modules/manufacturing/dialogue.py
++++ b/backend/modules/manufacturing/dialogue.py
+@@ -26,7 +26,7 @@
+     current: ByDevice | Summary | Records | Alarms | Trend
+     previous: str | None = None
+     part_id: str | None = None
+-    action: Literal["standard", "with_alarm", "metrics", "matched", "count", "count_nok", "first_nok"] = "standard"
++    action: Literal["standard", "with_alarm", "metrics", "matched", "count", "count_nok", "first_nok", "continuity"] = "standard"
+ 
+     @property
+     def allowed_tools(self) -> frozenset[str]:
+@@ -98,19 +98,31 @@
+         raise Clarify("请指定一个有效班次，一班、二班或三班。")
+     devices = re.findall(r"(?<![A-Z])([A-Z]+-\d+)(?![A-Z0-9_-])", text)
+     all_locations = bool(re.search("全部设备|所有设备|全厂", text))
+-    series = bool(re.search(r"DM-?系列|DM-?设备", text))
++    # 与 ByDevice.locationPrefix 一致。无法解析的显式系列不得回落到 DM 或全厂。
++    names = re.findall(r"(?<![A-Z0-9_./-])([A-Z0-9_]{1,40})-?系列", text)
++    if len(names) != text.count("系列"):
++        raise Clarify("请提供有效的设备系列编号。")
++    if re.search(r"(?<![A-Z0-9_-])DM-?设备", text):
++        names.append("DM")
++    if len(set(names)) > 1:
++        raise Clarify("本轮只能核对一个设备系列。")
++    series = names[0] + "-" if names else None
++    if series and series != "DM-" and not (days and shift_names):
++        raise NeedsScope("切换设备系列时请同时提供工作日和班次。")
+     if (len(set(devices)) > 1 or (devices and (all_locations or series))
+             or (all_locations and series)):
+         raise Clarify("请明确本轮查询的单台设备或设备系列。")
++    without_series = re.sub(r"[A-Z0-9_]{1,40}-?系列", "", text)
+     if (any(not d.startswith("DM-") for d in devices)
+-            or re.search(r"(?!DM-?(?:系列|设备))[A-Z]{2,}-?(?:系列|设备)|DM\d|DM-(?!系列|设备|\d{2}(?![A-Z0-9_-]))", text)):
+-        raise Clarify("当前样例仅支持 DM 系列和授权范围内的设备。")
++            or re.search(r"(?!DM-?设备)[A-Z]{2,}-?设备|DM\d|DM-(?!设备|\d{2}(?![A-Z0-9_-]))", without_series)):
++        raise Clarify("当前样例仅支持有效系列和授权范围内的设备。")
+     old = prior.current if prior else None
+     location = devices[0] if devices else None
+     if not (series or all_locations or devices) and isinstance(old, (Summary, Records, Alarms, Trend)):
+         location = old.locationId
+     tracing = bool(re.search(r"过站|追溯|单件|工序|检测|生产记录|NOK|不合格", text))
+-    trend = bool(re.search("趋势|逐日|每天|每日|按天", text))
++    continuity = bool(re.search("连续|持续|逐日", text) and re.search("下降|上升|降低|增长|下滑", text))
++    trend = continuity or bool(re.search("趋势|逐日|每天|每日|按天", text))
+     alarm = bool(re.search("告警|报警", text))
+     if alarm and re.search("最后一次|最近一次|发生在几点|发生时间|事件明细", text):
+         raise Capability("目前只提供告警排行，缺少事件级时间记录，无法确定任何一次告警的发生时间。")
+@@ -124,8 +136,8 @@
+         compare = True  # 上一轮系列对账的关联告警，先定位减产设备。
+     if not (tracing or compare or production or trend or alarm):
+         # 短追问只能由已识别的范围组成，避免将无关请求静默转换成默认查询。
+-        extra = re.sub(r"班次[一二三123]|[一二三夜123]班|DM-\d{2}|DM-?(?:系列|设备)|全部设备|所有设备|全厂", "", remainder)
+-        extra = re.sub("还是|刚才那一天|刚才那天|同班", "", extra)
++        extra = re.sub(r"班次[一二三123]|[一二三夜123]班|DM-\d{2}|[A-Z0-9_]{1,40}-?系列|DM-?设备|全部设备|所有设备|全厂", "", remainder)
++        extra = re.sub("还是|刚才那一天|刚才那天|同班|重新查询?|再次查询?", "", extra)
+         if (not (devices or series or all_locations or shift_names or days)
+                 or re.sub(r"[\s，,。？?！!呢的请帮我只再查一下换到成改看那为和就设备]", "", extra)):
+             raise Clarify(_EXAMPLE)
+@@ -173,7 +185,8 @@
+     if not shift:
+         raise NeedsScope("请指定班次，例如“一班”。")
+     if trend:
+-        return Plan("U2", Trend(startDate=days[0], endDate=days[1], locationId=location, shiftId=shift))
++        query = Trend(startDate=days[0], endDate=days[1], locationId=location, shiftId=shift)
++        return Plan("U2", query, action="continuity" if continuity else "standard")
+     if alarm and not compare:
+         if not production:
+             return Plan("U2", Alarms(startDate=current_day, endDate=current_day, locationId=location, shiftId=shift))
+@@ -183,7 +196,8 @@
+     else:
+         # 演示短句“昨天一班”采用 DM 系列。全范围必须明确提出或沿用同一全范围。
+         all_locations |= isinstance(old, ByDevice) and old.locationPrefix is None and not series
+-        query = ByDevice(date=current_day, shiftId=shift, locationPrefix=None if all_locations else "DM-")
++        prefix = series or (old.locationPrefix if isinstance(old, ByDevice) else "DM-")
++        query = ByDevice(date=current_day, shiftId=shift, locationPrefix=None if all_locations else prefix)
+     action = "standard"
+     if compare and not alarm and not re.search("减产|因果", text):
+         action = "metrics"
+diff --git a/backend/modules/manufacturing/markdown.py b/backend/modules/manufacturing/markdown.py
+--- a/backend/modules/manufacturing/markdown.py
++++ b/backend/modules/manufacturing/markdown.py
+@@ -121,6 +121,10 @@
+                     ]
+ 
+     if grouped["trend"]:
++        endpoints = grouped["trend"].pop("首尾", None)
++        if endpoints:
++            delta = endpoints["part_delta"]
++            lines += [f"首尾产量变化 {_number(delta.value, signed=True)} 件。{refs(delta)}", ""]
+         lines += [
+             "## 工作日产量趋势", "",
+             "| 工作日 | 产量（件） | OK | NOK | OEE（%） | 依据 |",
+diff --git a/backend/modules/manufacturing/report.py b/backend/modules/manufacturing/report.py
+--- a/backend/modules/manufacturing/report.py
++++ b/backend/modules/manufacturing/report.py
+@@ -31,7 +31,7 @@
+ class ReportBuilder:
+     def __init__(self, tools: FactoryToolRegistry, *, part_id: str | None = None, action="standard"):
+         self.action = action
+-        self.reconciled_pages = False
++        self.answered_with_gap = False
+         self.part_id = part_id
+         self.tools = tools
+         self.run_id = tools.book.run_id
+@@ -100,7 +100,13 @@
+                     and result.coverage == "partial" and data["duplicates"] > 0
+                     and not data["total_changed"] and not data["truncated"]
+                     and data["received"] == data["total"] and len(result.limitations) == 1):
+-                self.reconciled_pages = True
++                self.answered_with_gap = True
++            elif (self.action == "continuity" and isinstance(query, Trend) and result.coverage == "partial"
++                  and len(result.limitations) == 1 and len(data["items"]) >= 2
++                  and data["items"][0]["workingDay"] == query.startDate
++                  and data["items"][-1]["workingDay"] == query.endDate):
++                # “是否连续”可以回答为无法证实，两个端点均需有凭据。完整逐日报表仍为 partial。
++                self.answered_with_gap = True
+             else:
+                 self.incomplete = True
+         if result.coverage in {"unknown", "conflict"}:
+@@ -306,6 +312,26 @@
+                 )
+         self.notes.append("检测记录未提供可核实的工艺阈值，不据此推断最终质量结论。")
+ 
++    def trend(self, query: Trend, data: ToolData):
++        points = data.data["items"]
++        for point in points:
++            day = point["workingDay"]
++            self.observe("trend", day, *(e for e in data.evidence if e.subject == day))
++        if (len(points) >= 2 and points[0]["workingDay"] == query.startDate
++                and points[-1]["workingDay"] == query.endDate):
++            self.claims.append(derive("trend", "首尾", "part_delta", _at(data, "items[0].partCount"),
++                                      _at(data, f"items[{len(points)-1}].partCount")))
++        if data.coverage != "complete":
++            self.notes.append("工作日不完整，不能确认连续下降或连续上升。")
++        elif len(points) > 1:
++            changes = [b["partCount"] - a["partCount"] for a, b in zip(points, points[1:])]
++            if all(v < 0 for v in changes):
++                self.notes.append("已核对全部工作日，产量逐日下降。")
++            elif all(v > 0 for v in changes):
++                self.notes.append("已核对全部工作日，产量逐日上升。")
++            else:
++                self.notes.append("已核对全部工作日，产量没有持续单向变化。")
++
+     def batches(self, current: ByDevice | Summary | Records | Alarms | Trend, previous: str | None = None):
+         """已指定单机可直查排行。系列减产的后续查询必须先定位到唯一设备。"""
+         if isinstance(current, Alarms):
+@@ -315,9 +341,7 @@
+         if isinstance(current, Trend):
+             (trend,) = yield (current,)
+             if trend:
+-                for point in trend.data["items"]:
+-                    day = point["workingDay"]
+-                    self.observe("trend", day, *(e for e in trend.evidence if e.subject == day))
++                self.trend(current, trend)
+             return
+         if isinstance(current, Records):
+             yield from self.trace(current)
+diff --git a/backend/modules/manufacturing/service.py b/backend/modules/manufacturing/service.py
+--- a/backend/modules/manufacturing/service.py
++++ b/backend/modules/manufacturing/service.py
+@@ -152,7 +152,7 @@
+                     run.emit("report_ready", status=run.turn.report.status)
+                 if run.turn and run.turn.report.status == "partial":
+                     run.stop("partial", "evidence_gap")
+-                elif book.has_gap and not (run.turn and run.turn.builder.reconciled_pages):
++                elif book.has_gap and not (run.turn and run.turn.builder.answered_with_gap):
+                     if not book.has_evidence:
+                         run.outputs.clear()
+                     run.stop("partial" if book.has_evidence else "failed", "evidence_gap")
+diff --git a/backend/modules/manufacturing/workspace.py b/backend/modules/manufacturing/workspace.py
+--- a/backend/modules/manufacturing/workspace.py
++++ b/backend/modules/manufacturing/workspace.py
+@@ -60,16 +60,31 @@
+         self.changed = asyncio.Event()
+ 
+ 
+-def _explicit(plan):
++_ABSOLUTE_QUERY = re.compile(
++    r"\d{4}-\d{2}-\d{2}\s*(?:[一二三夜123]班|班次\s*[123])\s*"
++    r"(?:[A-Z0-9_]{1,40}-?\s*系列|DM-\d{2}|全部设备|所有设备|全厂)\s*"
++    r"(?:产量|计划|合格数|OEE|总量|合计)(?:是多少|多少)?[?？。]?", re.I,
++)
++
++
++def _explicit(plan, original=""):
+     """保存可独立解析的范围，重试短追问不依赖后来出现的消息。"""
++    # 保留自足、白名单内的绝对日期原问，因重复提问而产生的两轮不能去重。
++    # 相对时间、短追问或任意自由文本仍只保存已经解析的范围。
++    if plan.intent == "U1" and _ABSOLUTE_QUERY.fullmatch(original):
++        return original
+     query = plan.current
+     if isinstance(query, Records):
+         part = plan.part_id or ""
+         action = {"count": "统计", "count_nok": "统计 NOK", "first_nok": "第一条 NOK"}.get(plan.action, "")
+         return f"{plan.day} {query.locationId} {action}过站记录 {part}".strip()
+     if isinstance(query, Trend):
+-        return f"{query.startDate} 至 {query.endDate} 班次{query.shiftId} {query.locationId} 产量趋势"
+-    device = ("DM 系列" if query.locationPrefix else "全部设备") if isinstance(query, ByDevice) else query.locationId
++        purpose = "是否连续下降" if plan.action == "continuity" else "产量趋势"
++        return f"{query.startDate} 至 {query.endDate} 班次{query.shiftId} {query.locationId} {purpose}"
++    if isinstance(query, ByDevice):
++        device = f"{query.locationPrefix[:-1]} 系列" if query.locationPrefix else "全部设备"
++    else:
++        device = query.locationId
+     if isinstance(query, Alarms):
+         action = "告警排行"
+     elif plan.previous:
+@@ -227,7 +242,7 @@
+             except Clarify as exc:
+                 snapshot.update(status="clarification", notice=str(exc), needs_scope=isinstance(exc, NeedsScope))
+             if plan:
+-                resolved = _explicit(plan)
++                resolved = _explicit(plan, effective)
+                 snapshot.update(intent=plan.intent, previous=plan.previous, scope={
+                     "date_basis": plan.current.date_basis, **plan.current.model_dump(exclude_none=True),
+                 })

@@ -1,0 +1,14 @@
+{
+  "userId": 101,
+  "sessionId": 705,
+  "messages": [
+    {
+      "role": "user",
+      "content": "2026-06-02 一班 DM 系列产量多少？"
+    },
+    {
+      "role": "assistant",
+      "content": "上一轮回答。"
+    }
+  ]
+}

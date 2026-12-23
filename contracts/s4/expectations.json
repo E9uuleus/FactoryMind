@@ -1,0 +1,101 @@
+{
+  "version": "A.1",
+  "inputs": "contracts/s1",
+  "cases": {
+    "u1": {
+      "http": 200,
+      "events": [
+        "delta",
+        "delta",
+        "delta",
+        "done"
+      ],
+      "contains": [
+        "合成数据",
+        "产量 1500 件",
+        "[ev-001]",
+        "production_by_device",
+        "data.total.partCount",
+        "79.44%",
+        "比计划少 200 件",
+        "```echarts"
+      ],
+      "by_device": [
+        [
+          "2026-06-02",
+          1
+        ]
+      ]
+    },
+    "u2": {
+      "http": 200,
+      "events": [
+        "delta",
+        "delta",
+        "delta",
+        "done"
+      ],
+      "contains": [
+        "DM-02 减产最多，减少 100 件",
+        "下降 18 个百分点",
+        "无法证明",
+        "alarm_summary"
+      ],
+      "by_device": [
+        [
+          "2026-06-02",
+          1
+        ],
+        [
+          "2026-06-01",
+          1
+        ]
+      ]
+    },
+    "u3": {
+      "http": 200,
+      "events": [
+        "delta",
+        "delta",
+        "done"
+      ],
+      "contains": [
+        "已查 2 条过站记录，涉及 1 件产品",
+        "工序 10",
+        "NOK",
+        "part_details",
+        "不按班次过滤"
+      ],
+      "by_device": []
+    },
+    "denied": {
+      "http": 200,
+      "events": [
+        "delta",
+        "delta",
+        "delta",
+        "done"
+      ],
+      "contains": [
+        "班次 2",
+        "产量 0 件",
+        "不可计算"
+      ],
+      "by_device": [
+        [
+          "2026-06-02",
+          2
+        ]
+      ]
+    },
+    "unsafe": {
+      "http": 422
+    },
+    "bad_last": {
+      "http": 422
+    },
+    "empty": {
+      "http": 422
+    }
+  }
+}

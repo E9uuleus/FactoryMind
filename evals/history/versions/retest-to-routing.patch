@@ -1,0 +1,156 @@
+diff --git a/backend/modules/manufacturing/chat.py b/backend/modules/manufacturing/chat.py
+--- a/backend/modules/manufacturing/chat.py
++++ b/backend/modules/manufacturing/chat.py
+@@ -19,7 +19,7 @@
+ 
+ from .dialogue import prepare_turn
+ from .service import RunService
+-from .single_agent import Analyst, ModelBudget, ScriptedAnalyst
++from .single_agent import BENCHMARK_MODEL, Analyst, ModelBudget, ScriptedAnalyst
+ 
+ 
+ @dataclass
+@@ -35,9 +35,9 @@
+ 
+ async def _analyst(stack: AsyncExitStack) -> Analyst:
+     mode = os.getenv("FACTORYMIND_MODEL_MODE", "replay")
+-    variant = os.getenv("FACTORYMIND_VARIANT") or "A"
++    variant = os.getenv("FACTORYMIND_VARIANT")
+     if mode == "replay":
+-        return Analyst(ScriptedAnalyst(), variant=variant)
++        return Analyst(ScriptedAnalyst(), variant=variant or "A")
+     if mode != "live":
+         raise ValueError("模型模式必须为 replay 或 live")
+     # 仅在显式启用的本机兼容服务上做实验，不读取个人或云服务的密钥。
+@@ -57,7 +57,7 @@
+         api_key=os.getenv("FACTORYMIND_MODEL_KEY") or "local",
+         api_base=origin, default_model=model, provider_id="factorymind-local",
+         max_retries=1, timeout=30, http_client=client, explicit_temperature=True,
+-    ), mode="live", budget=ModelBudget(), variant=variant)
++    ), mode="live", budget=ModelBudget(), variant=variant or ("auto" if model == BENCHMARK_MODEL else "A"))
+ 
+ 
+ def _integration():
+diff --git a/backend/modules/manufacturing/dialogue.py b/backend/modules/manufacturing/dialogue.py
+--- a/backend/modules/manufacturing/dialogue.py
++++ b/backend/modules/manufacturing/dialogue.py
+@@ -92,17 +92,20 @@
+         raise Clarify("日期或班次不明确。" + _EXAMPLE)
+     if len(days) > 2:
+         raise Clarify("请指定一个查询日期，比较时可再指定一个更早的工作日。")
+-    shifts = re.findall(r"([一二三四五六七八九十夜]|\d+)班(?!次)|班次([一二三四五六七八九十夜]|\d+)", remainder)
++    target = _DAY.sub(" ", question.upper())
++    shifts = re.findall(r"([一二三四五六七八九十夜]|\d+)\s*班(?!次)|班次\s*([一二三四五六七八九十夜]|\d+)", target)
+     shift_names = {a or b for a, b in shifts}
+     if len(shift_names) > 1 or shift_names - _SHIFTS.keys():
+         raise Clarify("请指定一个有效班次，一班、二班或三班。")
+     devices = re.findall(r"(?<![A-Z])([A-Z]+-\d+)(?![A-Z0-9_-])", text)
+     all_locations = bool(re.search("全部设备|所有设备|全厂", text))
+     # 与 ByDevice.locationPrefix 一致。无法解析的显式系列不得回落到 DM 或全厂。
+-    names = re.findall(r"(?<![A-Z0-9_./-])([A-Z0-9_]{1,40})-?系列", text)
++    # 先移走日期和班次，再匹配前缀。保留分隔符，避免“班次1 DM 系列”变成“1DM-”。
++    target = re.sub(r"班次\s*[一二三夜123]|[一二三夜123]\s*班", " ", target)
++    names = re.findall(r"(?<![A-Z0-9_./-])([A-Z0-9_]{1,40})-?\s*系列", target)
+     if len(names) != text.count("系列"):
+         raise Clarify("请提供有效的设备系列编号。")
+-    if re.search(r"(?<![A-Z0-9_-])DM-?设备", text):
++    if re.search(r"(?<![A-Z0-9_-])DM-?\s*设备", target):
+         names.append("DM")
+     if len(set(names)) > 1:
+         raise Clarify("本轮只能核对一个设备系列。")
+diff --git a/backend/modules/manufacturing/single_agent.py b/backend/modules/manufacturing/single_agent.py
+--- a/backend/modules/manufacturing/single_agent.py
++++ b/backend/modules/manufacturing/single_agent.py
+@@ -5,7 +5,7 @@
+ from pathlib import Path
+ from typing import TYPE_CHECKING
+ 
+-from backend.modules.bacs.queries import Query
++from backend.modules.bacs.queries import Alarms, ByDevice, Query, Records, Summary
+ from backend.modules.tools.execution import ExecutionState, ToolExecutionOutcome
+ from backend.modules.tools.setup import FactoryToolRegistry
+ 
+@@ -69,6 +69,22 @@
+         return True
+ 
+ 
++BENCHMARK_MODEL = "qwen2.5-1.5b-instruct-q4km"
++
++
++def route(plan: Plan) -> str:
++    """由 S7 配对结果选择已测的计划类型。未测的趋势、纯计数等使用 A。"""
++    query = plan.current
++    if plan.intent == "U2":
++        if isinstance(query, ByDevice) and plan.previous and query.locationPrefix:
++            return "C"
++        if isinstance(query, Alarms) or isinstance(query, Summary) and plan.action in {"with_alarm", "metrics"}:
++            return "B"
++    if plan.intent == "U3" and isinstance(query, Records) and plan.action == "standard":
++        return "B"
++    return "A"
++
++
+ @dataclass(frozen=True)
+ class Analyst:
+     provider: object
+@@ -77,8 +93,15 @@
+     variant: str = "A"
+ 
+     def __post_init__(self):
+-        if self.variant not in {"A", "B", "C"}:
+-            raise ValueError("FACTORYMIND_VARIANT 必须为 A、B 或 C")
++        if self.variant not in {"A", "B", "C", "auto"}:
++            raise ValueError("FACTORYMIND_VARIANT 必须为 A、B、C 或 auto")
++
++    def variant_for(self, plan: Plan) -> str:
++        if self.variant != "auto":
++            return self.variant
++        if self.mode == "live" and self.provider.default_model != BENCHMARK_MODEL:
++            return "A"
++        return route(plan)
+ 
+     def submit(self, service: "RunService", session_id: str, question: str, plan: Plan, history: list[dict],
+                *, run_id: str | None = None):
+@@ -89,13 +112,14 @@
+             temperature=0, max_tokens=512, thinking_enabled=False, max_retries=2, retry_delay=0.15,
+         )
+         limits = LIMITS
+-        if self.variant == "A":
++        variant = self.variant_for(plan)
++        if variant == "A":
+             turn = AgentTurn(plan, history, self.mode, self.budget)
+         else:
+             from .collaboration import WorkflowTurn
+ 
+-            turn = WorkflowTurn(plan, history, self.mode, self.budget, self.variant)
+-            limits = replace(LIMITS, max_parallel_nodes=1 if self.variant == "B" else 3)
++            turn = WorkflowTurn(plan, history, self.mode, self.budget, variant)
++            limits = replace(LIMITS, max_parallel_nodes=1 if variant == "B" else 3)
+         return service.submit(
+             template, session_id=session_id, message=question, limits=limits,
+             allowed_tools=plan.allowed_tools, turn=turn, run_id=run_id,
+diff --git a/backend/modules/manufacturing/workspace.py b/backend/modules/manufacturing/workspace.py
+--- a/backend/modules/manufacturing/workspace.py
++++ b/backend/modules/manufacturing/workspace.py
+@@ -228,7 +228,7 @@
+             now = utcnow()
+             snapshot = dict(run_id=rid, session_id=sid, question=question, sample_id=sample, seq=0,
+                             retry_of=body.retry_of, created_at=now.isoformat(), status="queued", steps=[],
+-                            mode=self.analyst.mode, variant=self.analyst.variant, scope={}, previous=None,
++                            mode=self.analyst.mode, variant=None, scope={}, previous=None,
+                             intent=None, has_report=False, needs_scope=False, notice="")
+             plan = None
+             resolved = effective[:512]
+@@ -243,10 +243,10 @@
+                 snapshot.update(status="clarification", notice=str(exc), needs_scope=isinstance(exc, NeedsScope))
+             if plan:
+                 resolved = _explicit(plan, effective)
+-                snapshot.update(intent=plan.intent, previous=plan.previous, scope={
++                snapshot.update(variant=self.analyst.variant_for(plan), intent=plan.intent, previous=plan.previous, scope={
+                     "date_basis": plan.current.date_basis, **plan.current.model_dump(exclude_none=True),
+                 })
+-            config = dict(mode=self.analyst.mode, variant=self.analyst.variant, source=FixtureReader.source,
++            config = dict(mode=self.analyst.mode, variant=snapshot["variant"], source=FixtureReader.source,
+                           trace_id=trace, model=self.analyst.provider.default_model, scenario=sample)
+             if not last:
+                 session.name = SAMPLE_NAMES.get(sample, question[:40])

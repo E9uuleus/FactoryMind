@@ -1,0 +1,10 @@
+{
+  "userId": 101,
+  "sessionId": 703,
+  "messages": [
+    {
+      "role": "user",
+      "content": "查 2026-06-02 DM-02 的 NOK 记录，按单件展开工序和检测结果。"
+    }
+  ]
+}

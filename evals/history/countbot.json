@@ -1,0 +1,91 @@
+{
+  "upstream": "ccdeb13cdce6be2252a364e899d5969f42633cb4",
+  "test": "tests/test_tool_execution_contract.py::test_registry_produces_machine_readable_success_outcome",
+  "test_sha256": "7e03ccdd1d426d49f4c1a15c02d4f4a28e0189ea4b3d2d19719e6bc699d6a4fb",
+  "tool_result_file_sha256": "0a6360f7ca303163e0dcff67847ccfdcb61d67085ed1e2713e18f7bd410a7b27",
+  "fixture": "fixtures/FM-001/production_by_device.json",
+  "levels": {
+    "CountBot": {
+      "1499": {
+        "count": 1500,
+        "domain": null,
+        "invocations": 1,
+        "registry": "SUCCEEDED",
+        "sha256": "9a53451342b52dfcd45c613d760b0b2a595746436e3d575e0e40c9419a836256"
+      },
+      "1500": {
+        "count": 1500,
+        "domain": null,
+        "invocations": 1,
+        "registry": "SUCCEEDED",
+        "sha256": "0ceae0f87c7f91b6a92ec798d4da76111b22a02b04d346e250ec755f9983b99b"
+      }
+    },
+    "S6": {
+      "1499": {
+        "count": 1500,
+        "domain": {
+          "attempt": "SUCCEEDED",
+          "coverage": "conflict",
+          "limitations": [
+            "设备分项与合计冲突，暂停引用 partCount"
+          ],
+          "status": "failed",
+          "totals": []
+        },
+        "invocations": 1,
+        "registry": "SUCCEEDED",
+        "sha256": "9a53451342b52dfcd45c613d760b0b2a595746436e3d575e0e40c9419a836256"
+      },
+      "1500": {
+        "count": 1500,
+        "domain": {
+          "attempt": "SUCCEEDED",
+          "coverage": "complete",
+          "limitations": [],
+          "status": "completed",
+          "totals": [
+            1500
+          ]
+        },
+        "invocations": 1,
+        "registry": "SUCCEEDED",
+        "sha256": "0ceae0f87c7f91b6a92ec798d4da76111b22a02b04d346e250ec755f9983b99b"
+      }
+    },
+    "S7": {
+      "1499": {
+        "count": 1500,
+        "domain": {
+          "attempt": "SUCCEEDED",
+          "coverage": "conflict",
+          "limitations": [
+            "设备分项与合计冲突，暂停引用 partCount"
+          ],
+          "status": "failed",
+          "totals": []
+        },
+        "invocations": 1,
+        "registry": "SUCCEEDED",
+        "sha256": "9a53451342b52dfcd45c613d760b0b2a595746436e3d575e0e40c9419a836256"
+      },
+      "1500": {
+        "count": 1500,
+        "domain": {
+          "attempt": "SUCCEEDED",
+          "coverage": "complete",
+          "limitations": [
+            "合计 OEE 引用服务端汇总，缺少原始分母，不能对设备 OEE 取算术平均或自行复算。"
+          ],
+          "status": "completed",
+          "totals": [
+            1500
+          ]
+        },
+        "invocations": 1,
+        "registry": "SUCCEEDED",
+        "sha256": "0ceae0f87c7f91b6a92ec798d4da76111b22a02b04d346e250ec755f9983b99b"
+      }
+    }
+  }
+}

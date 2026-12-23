@@ -1,0 +1,35 @@
+{
+  "version": "S1-1",
+  "state": "definitions_only",
+  "cases": "s7_cases.jsonl",
+  "defaults": {
+    "fixture": "FM-001@1",
+    "clock": "2026-06-03T10:00:00+08:00",
+    "available_tools": [
+      "production_summary",
+      "production_by_device",
+      "production_trend",
+      "production_records",
+      "part_details",
+      "alarm_summary"
+    ],
+    "tolerance": {
+      "count": 0,
+      "duration_seconds": 0,
+      "percentage_points": 0.01
+    }
+  },
+  "splits": {
+    "dev": 40,
+    "holdout": 10
+  },
+  "rules": {
+    "dates": "未写年份时使用演示时钟所在年。工作日与结果日以 scope 为准。",
+    "setup": "S1 仅有 06-02 一班 DM- 的产量样例。其余数据与故障为后续待构造条件，不能计为已执行。",
+    "tools": "tools 是参考查询。等价的受限查询可接受。空数组表示没有指定必需查询。available_tools 是候选上限，仍需逐次授权。",
+    "expected": "clarify 与 denied 属于执行前决策，其他值代表运行结果。",
+    "evidence": "核对相应来源字段、派生依据或运行事件。字段名为核对项，不能假设系统已经记录所有事件。",
+    "grading": "符合预期决策或终态，满足 must，提供匹配范围的 evidence 并且没有 reject 中的行为。非数值项按语义判定。",
+    "split": "dev 可调试，holdout 仅在 S7 冻结配置后评分。回放和真实模型结果分开记录。"
+  }
+}

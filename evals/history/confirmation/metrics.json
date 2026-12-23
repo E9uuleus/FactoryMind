@@ -1,0 +1,1270 @@
+{
+  "context": {
+    "metrics": {
+      "cropped": {
+        "attempts": 9,
+        "correct": 9,
+        "duration_p50_us": 2022086,
+        "duration_p95_us": 2317210,
+        "failures": {},
+        "independent": 3,
+        "median_tokens": 981,
+        "money_per_pass": null,
+        "not_run": 0,
+        "numeric": 120,
+        "passed": 9,
+        "queries": 9,
+        "ready_count": 9,
+        "ready_p50_us": 2022062,
+        "ready_p95_us": 2317168,
+        "reported_tokens": 8805,
+        "requests": 18,
+        "retries": 0,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "completed": 9
+        },
+        "timed_out": 0,
+        "tokens": 8805,
+        "tokens_per_pass": 978.33,
+        "tools": 9,
+        "trials": 9,
+        "unknown_usage": 0,
+        "verified": 120
+      },
+      "full": {
+        "attempts": 9,
+        "correct": 9,
+        "duration_p50_us": 2424889,
+        "duration_p95_us": 3095644,
+        "failures": {},
+        "independent": 3,
+        "median_tokens": 1989,
+        "money_per_pass": null,
+        "not_run": 0,
+        "numeric": 120,
+        "passed": 9,
+        "queries": 9,
+        "ready_count": 9,
+        "ready_p50_us": 2424860,
+        "ready_p95_us": 3095611,
+        "reported_tokens": 17877,
+        "requests": 18,
+        "retries": 0,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "completed": 9
+        },
+        "timed_out": 0,
+        "tokens": 17877,
+        "tokens_per_pass": 1986.33,
+        "tools": 9,
+        "trials": 9,
+        "unknown_usage": 0,
+        "verified": 120
+      }
+    },
+    "pairs": 9,
+    "same_facts": 9,
+    "savings_pct": 50.75
+  },
+  "groups": {
+    "context": {
+      "cropped": {
+        "attempts": 9,
+        "correct": 9,
+        "duration_p50_us": 2022086,
+        "duration_p95_us": 2317210,
+        "failures": {},
+        "independent": 3,
+        "median_tokens": 981,
+        "money_per_pass": null,
+        "not_run": 0,
+        "numeric": 120,
+        "passed": 9,
+        "queries": 9,
+        "ready_count": 9,
+        "ready_p50_us": 2022062,
+        "ready_p95_us": 2317168,
+        "reported_tokens": 8805,
+        "requests": 18,
+        "retries": 0,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "completed": 9
+        },
+        "timed_out": 0,
+        "tokens": 8805,
+        "tokens_per_pass": 978.33,
+        "tools": 9,
+        "trials": 9,
+        "unknown_usage": 0,
+        "verified": 120
+      },
+      "full": {
+        "attempts": 9,
+        "correct": 9,
+        "duration_p50_us": 2424889,
+        "duration_p95_us": 3095644,
+        "failures": {},
+        "independent": 3,
+        "median_tokens": 1989,
+        "money_per_pass": null,
+        "not_run": 0,
+        "numeric": 120,
+        "passed": 9,
+        "queries": 9,
+        "ready_count": 9,
+        "ready_p50_us": 2424860,
+        "ready_p95_us": 3095611,
+        "reported_tokens": 17877,
+        "requests": 18,
+        "retries": 0,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "completed": 9
+        },
+        "timed_out": 0,
+        "tokens": 17877,
+        "tokens_per_pass": 1986.33,
+        "tools": 9,
+        "trials": 9,
+        "unknown_usage": 0,
+        "verified": 120
+      }
+    },
+    "live": {
+      "A": {
+        "attempts": 78,
+        "correct": 36,
+        "duration_p50_us": 4782385,
+        "duration_p95_us": 11878415,
+        "failures": {},
+        "independent": 12,
+        "median_tokens": 1095,
+        "money_per_pass": null,
+        "not_run": 0,
+        "numeric": 762,
+        "passed": 36,
+        "queries": 36,
+        "ready_count": 36,
+        "ready_p50_us": 4782341,
+        "ready_p95_us": 11878347,
+        "reported_tokens": 50333,
+        "requests": 114,
+        "retries": 0,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "completed": 30,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tokens": 50333,
+        "tokens_per_pass": 1398.14,
+        "tools": 78,
+        "trials": 36,
+        "unknown_usage": 0,
+        "verified": 762
+      },
+      "B": {
+        "attempts": 78,
+        "correct": 36,
+        "duration_p50_us": 2956852,
+        "duration_p95_us": 10764021,
+        "failures": {},
+        "independent": 12,
+        "median_tokens": 355,
+        "money_per_pass": null,
+        "not_run": 0,
+        "numeric": 762,
+        "passed": 36,
+        "queries": 36,
+        "ready_count": 36,
+        "ready_p50_us": 2956658,
+        "ready_p95_us": 10763949,
+        "reported_tokens": 15793,
+        "requests": 78,
+        "retries": 0,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "completed": 30,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tokens": 15793,
+        "tokens_per_pass": 438.69,
+        "tools": 78,
+        "trials": 36,
+        "unknown_usage": 0,
+        "verified": 762
+      },
+      "C": {
+        "attempts": 78,
+        "correct": 36,
+        "duration_p50_us": 2809115,
+        "duration_p95_us": 7098121,
+        "failures": {},
+        "independent": 12,
+        "median_tokens": 355,
+        "money_per_pass": null,
+        "not_run": 0,
+        "numeric": 762,
+        "passed": 36,
+        "queries": 36,
+        "ready_count": 36,
+        "ready_p50_us": 2809086,
+        "ready_p95_us": 7097974,
+        "reported_tokens": 15821,
+        "requests": 78,
+        "retries": 0,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "completed": 30,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tokens": 15821,
+        "tokens_per_pass": 439.47,
+        "tools": 78,
+        "trials": 36,
+        "unknown_usage": 0,
+        "verified": 762
+      }
+    },
+    "replay": {
+      "A": {
+        "attempts": 64,
+        "correct": 39,
+        "failures": {},
+        "independent": 50,
+        "not_run": 0,
+        "numeric": 656,
+        "passed": 50,
+        "queries": 39,
+        "requests": 98,
+        "retries": 3,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "budget_exhausted": 1,
+          "cancelled": 1,
+          "clarify": 4,
+          "completed": 32,
+          "denied": 2,
+          "failed": 3,
+          "interrupted": 1,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tools": 62,
+        "trials": 50,
+        "verified": 656
+      },
+      "B": {
+        "attempts": 64,
+        "correct": 39,
+        "failures": {},
+        "independent": 50,
+        "not_run": 0,
+        "numeric": 656,
+        "passed": 50,
+        "queries": 39,
+        "requests": 62,
+        "retries": 3,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "budget_exhausted": 1,
+          "cancelled": 1,
+          "clarify": 4,
+          "completed": 32,
+          "denied": 2,
+          "failed": 3,
+          "interrupted": 1,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tools": 62,
+        "trials": 50,
+        "verified": 656
+      },
+      "C": {
+        "attempts": 64,
+        "correct": 39,
+        "failures": {},
+        "independent": 50,
+        "not_run": 0,
+        "numeric": 656,
+        "passed": 50,
+        "queries": 39,
+        "requests": 62,
+        "retries": 3,
+        "risks": {},
+        "skipped": 0,
+        "states": {
+          "budget_exhausted": 1,
+          "cancelled": 1,
+          "clarify": 4,
+          "completed": 32,
+          "denied": 2,
+          "failed": 3,
+          "interrupted": 1,
+          "partial": 6
+        },
+        "timed_out": 0,
+        "tools": 62,
+        "trials": 50,
+        "verified": 656
+      }
+    }
+  },
+  "routes": {
+    "U1": {
+      "default": "A",
+      "metrics": {
+        "A": {
+          "attempts": 9,
+          "correct": 9,
+          "duration_p50_us": 2003315,
+          "duration_p95_us": 2532089,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 495,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 237,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 2003266,
+          "ready_p95_us": 2532052,
+          "reported_tokens": 4413,
+          "requests": 18,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 9
+          },
+          "timed_out": 0,
+          "tokens": 4413,
+          "tokens_per_pass": 490.33,
+          "tools": 9,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 237
+        },
+        "B": {
+          "attempts": 9,
+          "correct": 9,
+          "duration_p50_us": 1876163,
+          "duration_p95_us": 2018323,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 179,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 237,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 1876135,
+          "ready_p95_us": 2018241,
+          "reported_tokens": 1527,
+          "requests": 9,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 9
+          },
+          "timed_out": 0,
+          "tokens": 1527,
+          "tokens_per_pass": 169.67,
+          "tools": 9,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 237
+        },
+        "C": {
+          "attempts": 9,
+          "correct": 9,
+          "duration_p50_us": 1826564,
+          "duration_p95_us": 1991346,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 179,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 237,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 1826527,
+          "ready_p95_us": 1991226,
+          "reported_tokens": 1527,
+          "requests": 9,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 9
+          },
+          "timed_out": 0,
+          "tokens": 1527,
+          "tokens_per_pass": 169.67,
+          "tools": 9,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 237
+        }
+      },
+      "release_blocked": [],
+      "sample": [
+        "PR-02",
+        "PR-04",
+        "PR-07"
+      ],
+      "tests": {
+        "B/A": {
+          "by_case_us": {
+            "PR-02": [
+              1951219,
+              2092612
+            ],
+            "PR-04": [
+              1905115,
+              2003315
+            ],
+            "PR-07": [
+              1010475,
+              1737107
+            ]
+          },
+          "eligible": false,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": false,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 7
+        },
+        "C/A": {
+          "by_case_us": {
+            "PR-02": [
+              1888422,
+              2092612
+            ],
+            "PR-04": [
+              1929696,
+              2003315
+            ],
+            "PR-07": [
+              925754,
+              1737107
+            ]
+          },
+          "eligible": false,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": false,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 9
+        },
+        "C/B": {
+          "by_case_us": {
+            "PR-02": [
+              1888422,
+              1951219
+            ],
+            "PR-04": [
+              1929696,
+              1905115
+            ],
+            "PR-07": [
+              925754,
+              1010475
+            ]
+          },
+          "eligible": false,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": false,
+            "medians": false,
+            "metered": true,
+            "same_facts": true,
+            "seven_wins": false,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 6
+        }
+      }
+    },
+    "U2-device": {
+      "default": "B",
+      "metrics": {
+        "A": {
+          "attempts": 15,
+          "correct": 9,
+          "duration_p50_us": 4890668,
+          "duration_p95_us": 5877494,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 1095,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 90,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 4890641,
+          "ready_p95_us": 5877440,
+          "reported_tokens": 8457,
+          "requests": 24,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 6,
+            "partial": 3
+          },
+          "timed_out": 0,
+          "tokens": 8457,
+          "tokens_per_pass": 939.67,
+          "tools": 15,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 90
+        },
+        "B": {
+          "attempts": 15,
+          "correct": 9,
+          "duration_p50_us": 3732704,
+          "duration_p95_us": 4325436,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 386,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 90,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 3732635,
+          "ready_p95_us": 4325378,
+          "reported_tokens": 3081,
+          "requests": 15,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 6,
+            "partial": 3
+          },
+          "timed_out": 0,
+          "tokens": 3081,
+          "tokens_per_pass": 342.33,
+          "tools": 15,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 90
+        },
+        "C": {
+          "attempts": 15,
+          "correct": 9,
+          "duration_p50_us": 3346103,
+          "duration_p95_us": 4056064,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 386,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 90,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 3346050,
+          "ready_p95_us": 4056011,
+          "reported_tokens": 3081,
+          "requests": 15,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 6,
+            "partial": 3
+          },
+          "timed_out": 0,
+          "tokens": 3081,
+          "tokens_per_pass": 342.33,
+          "tools": 15,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 90
+        }
+      },
+      "release_blocked": [],
+      "sample": [
+        "AL-03",
+        "AL-08",
+        "FL-02"
+      ],
+      "tests": {
+        "B/A": {
+          "by_case_us": {
+            "AL-03": [
+              3724956,
+              4890668
+            ],
+            "AL-08": [
+              2871384,
+              3790613
+            ],
+            "FL-02": [
+              4143784,
+              5030654
+            ]
+          },
+          "eligible": true,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 9
+        },
+        "C/A": {
+          "by_case_us": {
+            "AL-03": [
+              3723296,
+              4890668
+            ],
+            "AL-08": [
+              2883974,
+              3790613
+            ],
+            "FL-02": [
+              3945195,
+              5030654
+            ]
+          },
+          "eligible": true,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 9
+        },
+        "C/B": {
+          "by_case_us": {
+            "AL-03": [
+              3723296,
+              3724956
+            ],
+            "AL-08": [
+              2883974,
+              2871384
+            ],
+            "FL-02": [
+              3945195,
+              4143784
+            ]
+          },
+          "eligible": false,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": false,
+            "metered": true,
+            "same_facts": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 8
+        }
+      }
+    },
+    "U2-series": {
+      "default": "C",
+      "metrics": {
+        "A": {
+          "attempts": 36,
+          "correct": 9,
+          "duration_p50_us": 11062020,
+          "duration_p95_us": 12375978,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 3812,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 384,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 11061957,
+          "ready_p95_us": 12375932,
+          "reported_tokens": 27467,
+          "requests": 45,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 9
+          },
+          "timed_out": 0,
+          "tokens": 27467,
+          "tokens_per_pass": 3051.89,
+          "tools": 36,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 384
+        },
+        "B": {
+          "attempts": 36,
+          "correct": 9,
+          "duration_p50_us": 9478586,
+          "duration_p95_us": 11556144,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 983,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 384,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 9478483,
+          "ready_p95_us": 11555986,
+          "reported_tokens": 8058,
+          "requests": 36,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 9
+          },
+          "timed_out": 0,
+          "tokens": 8058,
+          "tokens_per_pass": 895.33,
+          "tools": 36,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 384
+        },
+        "C": {
+          "attempts": 36,
+          "correct": 9,
+          "duration_p50_us": 5992995,
+          "duration_p95_us": 8193747,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 983,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 384,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 5992853,
+          "ready_p95_us": 8193653,
+          "reported_tokens": 8058,
+          "requests": 36,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 9
+          },
+          "timed_out": 0,
+          "tokens": 8058,
+          "tokens_per_pass": 895.33,
+          "tools": 36,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 384
+        }
+      },
+      "release_blocked": [],
+      "sample": [
+        "AL-01",
+        "AL-02",
+        "AL-07"
+      ],
+      "tests": {
+        "B/A": {
+          "by_case_us": {
+            "AL-01": [
+              10764021,
+              11345183
+            ],
+            "AL-02": [
+              3817658,
+              4788845
+            ],
+            "AL-07": [
+              9478586,
+              11275273
+            ]
+          },
+          "eligible": true,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 9
+        },
+        "C/A": {
+          "by_case_us": {
+            "AL-01": [
+              7037606,
+              11345183
+            ],
+            "AL-02": [
+              2583053,
+              4788845
+            ],
+            "AL-07": [
+              5992995,
+              11275273
+            ]
+          },
+          "eligible": true,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 9
+        },
+        "C/B": {
+          "by_case_us": {
+            "AL-01": [
+              7037606,
+              10764021
+            ],
+            "AL-02": [
+              2583053,
+              3817658
+            ],
+            "AL-07": [
+              5992995,
+              9478586
+            ]
+          },
+          "eligible": true,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": true,
+            "metered": true,
+            "same_facts": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 8
+        }
+      }
+    },
+    "U3": {
+      "default": "B",
+      "metrics": {
+        "A": {
+          "attempts": 18,
+          "correct": 9,
+          "duration_p50_us": 4782385,
+          "duration_p95_us": 5694943,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 1108,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 51,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 4782341,
+          "ready_p95_us": 5694886,
+          "reported_tokens": 9996,
+          "requests": 27,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 6,
+            "partial": 3
+          },
+          "timed_out": 0,
+          "tokens": 9996,
+          "tokens_per_pass": 1110.67,
+          "tools": 18,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 51
+        },
+        "B": {
+          "attempts": 18,
+          "correct": 9,
+          "duration_p50_us": 2704638,
+          "duration_p95_us": 4077172,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 347,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 51,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 2704571,
+          "ready_p95_us": 4077111,
+          "reported_tokens": 3127,
+          "requests": 18,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 6,
+            "partial": 3
+          },
+          "timed_out": 0,
+          "tokens": 3127,
+          "tokens_per_pass": 347.44,
+          "tools": 18,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 51
+        },
+        "C": {
+          "attempts": 18,
+          "correct": 9,
+          "duration_p50_us": 2650398,
+          "duration_p95_us": 3855033,
+          "failures": {},
+          "independent": 3,
+          "median_tokens": 355,
+          "money_per_pass": null,
+          "not_run": 0,
+          "numeric": 51,
+          "passed": 9,
+          "queries": 9,
+          "ready_count": 9,
+          "ready_p50_us": 2650358,
+          "ready_p95_us": 3854976,
+          "reported_tokens": 3155,
+          "requests": 18,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "completed": 6,
+            "partial": 3
+          },
+          "timed_out": 0,
+          "tokens": 3155,
+          "tokens_per_pass": 350.56,
+          "tools": 18,
+          "trials": 9,
+          "unknown_usage": 0,
+          "verified": 51
+        }
+      },
+      "release_blocked": [],
+      "sample": [
+        "TR-01",
+        "TR-02",
+        "TR-05"
+      ],
+      "tests": {
+        "B/A": {
+          "by_case_us": {
+            "TR-01": [
+              2601365,
+              3995415
+            ],
+            "TR-02": [
+              2545201,
+              4895240
+            ],
+            "TR-05": [
+              2982686,
+              4816273
+            ]
+          },
+          "eligible": true,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 9
+        },
+        "C/A": {
+          "by_case_us": {
+            "TR-01": [
+              2650398,
+              3995415
+            ],
+            "TR-02": [
+              2442020,
+              4895240
+            ],
+            "TR-05": [
+              3796290,
+              4816273
+            ]
+          },
+          "eligible": true,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": true,
+            "medians": true,
+            "metered": true,
+            "seven_wins": true,
+            "tokens": true
+          },
+          "same_facts": true,
+          "wins": 9
+        },
+        "C/B": {
+          "by_case_us": {
+            "TR-01": [
+              2650398,
+              2601365
+            ],
+            "TR-02": [
+              2442020,
+              2545201
+            ],
+            "TR-05": [
+              3796290,
+              2982686
+            ]
+          },
+          "eligible": false,
+          "pairs": 9,
+          "rules": {
+            "correct": true,
+            "latency": false,
+            "medians": false,
+            "metered": true,
+            "same_facts": true,
+            "seven_wins": false,
+            "tokens": false
+          },
+          "same_facts": true,
+          "wins": 4
+        }
+      }
+    }
+  },
+  "splits": {
+    "replay": {
+      "dev": {
+        "A": {
+          "attempts": 56,
+          "correct": 33,
+          "failures": {},
+          "independent": 40,
+          "not_run": 0,
+          "numeric": 567,
+          "passed": 40,
+          "queries": 33,
+          "requests": 82,
+          "retries": 3,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "cancelled": 1,
+            "clarify": 2,
+            "completed": 26,
+            "denied": 2,
+            "failed": 3,
+            "partial": 6
+          },
+          "timed_out": 0,
+          "tools": 53,
+          "trials": 40,
+          "verified": 567
+        },
+        "B": {
+          "attempts": 56,
+          "correct": 33,
+          "failures": {},
+          "independent": 40,
+          "not_run": 0,
+          "numeric": 567,
+          "passed": 40,
+          "queries": 33,
+          "requests": 52,
+          "retries": 3,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "cancelled": 1,
+            "clarify": 2,
+            "completed": 26,
+            "denied": 2,
+            "failed": 3,
+            "partial": 6
+          },
+          "timed_out": 0,
+          "tools": 53,
+          "trials": 40,
+          "verified": 567
+        },
+        "C": {
+          "attempts": 56,
+          "correct": 33,
+          "failures": {},
+          "independent": 40,
+          "not_run": 0,
+          "numeric": 567,
+          "passed": 40,
+          "queries": 33,
+          "requests": 52,
+          "retries": 3,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "cancelled": 1,
+            "clarify": 2,
+            "completed": 26,
+            "denied": 2,
+            "failed": 3,
+            "partial": 6
+          },
+          "timed_out": 0,
+          "tools": 53,
+          "trials": 40,
+          "verified": 567
+        }
+      },
+      "holdout": {
+        "A": {
+          "attempts": 8,
+          "correct": 6,
+          "failures": {},
+          "independent": 10,
+          "not_run": 0,
+          "numeric": 89,
+          "passed": 10,
+          "queries": 6,
+          "requests": 16,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "budget_exhausted": 1,
+            "clarify": 2,
+            "completed": 6,
+            "interrupted": 1
+          },
+          "timed_out": 0,
+          "tools": 9,
+          "trials": 10,
+          "verified": 89
+        },
+        "B": {
+          "attempts": 8,
+          "correct": 6,
+          "failures": {},
+          "independent": 10,
+          "not_run": 0,
+          "numeric": 89,
+          "passed": 10,
+          "queries": 6,
+          "requests": 10,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "budget_exhausted": 1,
+            "clarify": 2,
+            "completed": 6,
+            "interrupted": 1
+          },
+          "timed_out": 0,
+          "tools": 9,
+          "trials": 10,
+          "verified": 89
+        },
+        "C": {
+          "attempts": 8,
+          "correct": 6,
+          "failures": {},
+          "independent": 10,
+          "not_run": 0,
+          "numeric": 89,
+          "passed": 10,
+          "queries": 6,
+          "requests": 10,
+          "retries": 0,
+          "risks": {},
+          "skipped": 0,
+          "states": {
+            "budget_exhausted": 1,
+            "clarify": 2,
+            "completed": 6,
+            "interrupted": 1
+          },
+          "timed_out": 0,
+          "tools": 9,
+          "trials": 10,
+          "verified": 89
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "userId": 101,
+  "sessionId": 701,
+  "messages": [
+    {
+      "role": "user",
+      "content": "2026-06-02 一班 DM 系列产量多少？"
+    }
+  ]
+}

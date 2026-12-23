@@ -1,0 +1,11 @@
+# 仅供 Python 3.12 下的 FactoryMind 合成数据回放、工作台与 WebSocket。
+# 完整开发环境与额外契约验证使用 requirements-dev.txt。
+fastapi==0.136.1
+uvicorn==0.32.0
+websockets==16.0
+sqlalchemy[asyncio]==2.0.49
+aiosqlite==0.22.1
+pydantic==2.13.3
+anyio==4.13.0
+loguru==0.7.3
+httpx==0.28.1

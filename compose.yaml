@@ -1,0 +1,21 @@
+services:
+  demo:
+    build:
+      context: .
+      target: demo
+    ports:
+      - "127.0.0.1:${FACTORYMIND_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    init: true
+  test:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    network_mode: none
+    init: true

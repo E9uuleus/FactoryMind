@@ -1,0 +1,193 @@
+{
+  "clock": "2026-06-03T10:00:00+08:00",
+  "calendar": {
+    "2026-06-02": "2026-06-01"
+  },
+  "otherDevices": [
+    {
+      "date": "2026-06-01",
+      "shiftId": 1,
+      "locationId": "DM-01",
+      "planCount": 1100,
+      "partCount": 1000,
+      "okCount": 980,
+      "nokCount": 20,
+      "oeeRate": 85.75,
+      "cycleTimeSeconds": 25.2,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "hasData": true
+    },
+    {
+      "date": "2026-06-01",
+      "shiftId": 1,
+      "locationId": "DM-02",
+      "planCount": 600,
+      "partCount": 600,
+      "okCount": 570,
+      "nokCount": 30,
+      "oeeRate": 85.5,
+      "cycleTimeSeconds": 21.6,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "hasData": true
+    },
+    {
+      "date": "2026-06-02",
+      "shiftId": 1,
+      "locationId": null,
+      "planCount": 0,
+      "partCount": 7,
+      "okCount": 7,
+      "nokCount": 0,
+      "oeeRate": null,
+      "cycleTimeSeconds": 0,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "hasData": true
+    },
+    {
+      "date": "2026-06-02",
+      "shiftId": 2,
+      "locationId": "DM-01",
+      "planCount": 600,
+      "partCount": 0,
+      "okCount": 0,
+      "nokCount": 0,
+      "oeeRate": null,
+      "cycleTimeSeconds": null,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "hasData": true
+    },
+    {
+      "date": "2026-06-02",
+      "shiftId": 3,
+      "locationId": "DM-02",
+      "planCount": 400,
+      "partCount": 310,
+      "okCount": 300,
+      "nokCount": 10,
+      "oeeRate": 41.67,
+      "cycleTimeSeconds": 20,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "hasData": true
+    }
+  ],
+  "totals": [
+    {
+      "date": "2026-06-01",
+      "shiftId": 1,
+      "locationId": null,
+      "planCount": 1700,
+      "partCount": 1600,
+      "okCount": 1550,
+      "nokCount": 50,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "oeeRate": 85.57,
+      "cycleTimeSeconds": 23.85,
+      "hasData": true
+    },
+    {
+      "date": "2026-06-02",
+      "shiftId": 1,
+      "locationId": null,
+      "planCount": 1700,
+      "partCount": 1507,
+      "okCount": 1437,
+      "nokCount": 70,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "oeeRate": 79.46,
+      "cycleTimeSeconds": 23.89,
+      "hasData": true
+    }
+  ],
+  "alarms": [
+    {
+      "workingDay": "2026-06-02",
+      "shiftId": 1,
+      "locationId": "DM-02",
+      "errorNumber": "E01",
+      "errorText": "演示供料等待",
+      "durationSeconds": 600,
+      "count": 2,
+      "percent": 100
+    },
+    {
+      "workingDay": "2026-06-02",
+      "shiftId": 1,
+      "locationId": "DM-02",
+      "errorNumber": "E02",
+      "errorText": "演示定位复核",
+      "durationSeconds": 300,
+      "count": 3,
+      "percent": 50
+    }
+  ],
+  "records": [
+    {
+      "locationResultUid": "R-703",
+      "locationId": "DM-02",
+      "identNo": "DEMO-P08",
+      "processNumber": 10,
+      "resultDate": "2026-06-03 00:14:00",
+      "resultState": "OK"
+    },
+    {
+      "locationResultUid": "R-702",
+      "locationId": "DM-02",
+      "processNumber": 10,
+      "resultDate": "2026-06-02 10:26:00",
+      "resultState": "OK",
+      "identNo": "DEMO-P07"
+    },
+    {
+      "locationResultUid": "R-701",
+      "locationId": "DM-02",
+      "processNumber": 10,
+      "resultDate": "2026-06-02 10:12:00",
+      "resultState": "NOK",
+      "identNo": "DEMO-P07"
+    }
+  ],
+  "details": {
+    "partInfo": {
+      "identNo": "DEMO-P07"
+    },
+    "processInfos": [
+      {
+        "locationResultUid": "R-701",
+        "locationId": "DM-02",
+        "processNumber": 10,
+        "resultDate": "2026-06-02 10:12:00",
+        "resultState": "NOK",
+        "results": [
+          {
+            "paramName": "参数 A",
+            "resultValue": 10.4,
+            "unit": "mm",
+            "resultState": "NOK"
+          }
+        ]
+      },
+      {
+        "locationResultUid": "R-702",
+        "locationId": "DM-02",
+        "processNumber": 10,
+        "resultDate": "2026-06-02 10:26:00",
+        "resultState": "OK",
+        "results": [
+          {
+            "paramName": "参数 A",
+            "resultValue": 10,
+            "unit": "mm",
+            "resultState": "OK"
+          }
+        ]
+      }
+    ]
+  }
+}

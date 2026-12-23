@@ -1,0 +1,18 @@
+{
+  "userId": 101,
+  "sessionId": 702,
+  "messages": [
+    {
+      "role": "user",
+      "content": "2026-06-02 一班 DM 系列产量多少？"
+    },
+    {
+      "role": "assistant",
+      "content": "一班 DM 系列产量 1500 件。"
+    },
+    {
+      "role": "user",
+      "content": "与 2026-06-01 同班相比哪台设备减产最多？是告警导致的吗？"
+    }
+  ]
+}

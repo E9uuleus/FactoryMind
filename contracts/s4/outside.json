@@ -1,0 +1,10 @@
+{
+  "userId": 101,
+  "sessionId": 705,
+  "messages": [
+    {
+      "role": "user",
+      "content": "2026-05-31 一班 DM-02 的产量多少？"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "code": 200,
+  "msg": "操作成功",
+  "data": {
+    "date": "2026-06-02",
+    "shiftId": 1,
+    "hasData": true,
+    "locationPrefix": "DM-",
+    "dateBasis": "working_day",
+    "items": [
+      {
+        "date": "2026-06-02",
+        "shiftId": 1,
+        "hasData": true,
+        "locationId": "DM-01",
+        "planCount": 1100,
+        "partCount": 1000,
+        "okCount": 980,
+        "nokCount": 20,
+        "scrapCount": 0,
+        "abortCount": 0,
+        "oeeRate": 85.75,
+        "cycleTimeSeconds": 25.2
+      },
+      {
+        "date": "2026-06-02",
+        "shiftId": 1,
+        "hasData": true,
+        "locationId": "DM-02",
+        "planCount": 600,
+        "partCount": 500,
+        "okCount": 450,
+        "nokCount": 50,
+        "scrapCount": 0,
+        "abortCount": 0,
+        "oeeRate": 67.5,
+        "cycleTimeSeconds": 21.6
+      }
+    ],
+    "total": {
+      "date": "2026-06-02",
+      "shiftId": 1,
+      "hasData": true,
+      "locationId": null,
+      "planCount": 1700,
+      "partCount": 1500,
+      "okCount": 1430,
+      "nokCount": 70,
+      "scrapCount": 0,
+      "abortCount": 0,
+      "oeeRate": 79.44,
+      "cycleTimeSeconds": 24
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"case": "PR-02", "claims": 33, "mode": "live", "run_id": "04e42606a75a4f5eb58aefaf8d3db0e0", "state": "completed", "variant": "A"}
+{"case": "AL-02", "claims": 45, "mode": "live", "run_id": "db94d803f0044b1591ecc97811a174ff", "state": "completed", "variant": "C"}
+{"case": "AL-08", "claims": 8, "mode": "live", "run_id": "8b350c5b9d754a5fa1b56d8317705d6a", "state": "completed", "variant": "B"}
+{"case": "TR-01", "claims": 16, "mode": "live", "run_id": "dcb649180fe943a3a0a27da5f4179f70", "state": "completed", "variant": "B"}

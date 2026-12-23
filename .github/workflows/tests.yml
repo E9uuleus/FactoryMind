@@ -1,0 +1,142 @@
+name: FactoryMind
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PYTHONDONTWRITEBYTECODE: "1"
+  FACTORYMIND_MODE: demo
+  FACTORYMIND_MODEL_MODE: replay
+  FACTORYMIND_DEMO_DB: ":memory:"
+  LOGURU_LEVEL: WARNING
+
+jobs:
+  pytest:
+    name: pytest (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements/dev.lock
+      - run: python -m pip install --require-hashes -r requirements/dev.lock
+      - run: python -m pip check
+      - name: CountBot and FactoryMind regression tests
+        run: python -m pytest tests -q
+
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/dev.lock
+      - run: python -m pip install --require-hashes -r requirements/dev.lock
+      - name: Read-only tools, execution, SSE, MCP and evidence
+        run: |
+          python -m contracts.s2.verify
+          python -m contracts.s3.shutdown
+          for group in A B C; do FACTORYMIND_VARIANT=$group python -m contracts.s4.verify; done
+          python -m contracts.s5.verify
+          python -m contracts.s6.verify
+          python -m contracts.s6.mcp_check
+          python -m contracts.s7.verify_routes
+      - name: Regrade the archive and score a fresh 50 × 3 run
+        run: |
+          python -m scripts.verify_history
+          python -m evals.run --mode check
+          python -m evals.run --mode replay --out "$RUNNER_TEMP/replay"
+          python -m scripts.validate_release "$RUNNER_TEMP/replay"
+
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start twice without persistent state
+        run: |
+          docker compose --profile test build
+          for pass in 1 2; do
+            docker compose up -d --wait
+            curl -fsS http://127.0.0.1:8000/readyz
+            curl -fsS http://127.0.0.1:8000/ | grep FactoryMind
+            docker compose down
+          done
+      - name: Test and score without network
+        run: |
+          docker compose --profile test run --rm test python -m pytest -q
+          docker compose --profile test run --rm test python -m evals.run --mode check
+      - if: always()
+        run: docker compose --profile test down
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/demo.lock
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install --require-hashes -r requirements/demo.lock
+      - run: npm --prefix frontend ci --no-audit --no-fund
+      - run: npm --prefix frontend run build:check
+      - run: npm --prefix frontend test
+      - working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - run: npm --prefix frontend run test:e2e
+      - name: Record synthetic reports, then exercise the static subpath
+        run: |
+          python -m scripts.record_pages
+          npm --prefix frontend run build:pages
+          npm --prefix frontend run test:pages
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.repository == 'E9uuleus/FactoryMind' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: frontend/pages
+
+  deploy:
+    needs: [pytest, contracts, containers, web]
+    if: github.repository == 'E9uuleus/FactoryMind' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

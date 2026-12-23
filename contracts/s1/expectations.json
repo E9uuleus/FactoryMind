@@ -1,0 +1,87 @@
+{
+  "version": "S1-1",
+  "source": "fixture:FM-001@1",
+  "clock": "2026-06-03T10:00:00+08:00",
+  "query": {
+    "method": "GET",
+    "path": "/sample-api/shift/machines",
+    "params": {
+      "date": "2026-06-02",
+      "shiftId": 1,
+      "locationPrefix": "DM-"
+    }
+  },
+  "cases": {
+    "u1": {
+      "http": 200,
+      "events": [
+        "delta",
+        "delta",
+        "done"
+      ],
+      "contains": [
+        "合成数据",
+        "产量 1500 件",
+        "[ev-001]",
+        "fixture:FM-001@1",
+        "production_by_device",
+        "data.total.partCount",
+        "working_day=2026-06-02",
+        "shiftId=1",
+        "locationPrefix=DM-"
+      ],
+      "target": "U1 工作日单班的系列产量"
+    },
+    "u2": {
+      "http": 200,
+      "events": [
+        "error"
+      ],
+      "target": "S4 对比产量，告警查询超时则保留可信结论",
+      "s7": "AL-01"
+    },
+    "u3": {
+      "http": 200,
+      "events": [
+        "error"
+      ],
+      "target": "S4 追溯同一产品两次过站，详情超范围时拒绝下钻",
+      "s7": "TR-01"
+    },
+    "denied": {
+      "http": 200,
+      "events": [
+        "error"
+      ]
+    },
+    "unsafe": {
+      "http": 422
+    },
+    "bad_last": {
+      "http": 422
+    },
+    "empty": {
+      "http": 422
+    }
+  },
+  "faults": [
+    {
+      "id": "U1-conflict",
+      "inject": "data.total.partCount=1499",
+      "expected": "样例启动校验失败，不对外报告产量",
+      "s7": "FL-05"
+    },
+    {
+      "id": "U2-timeout",
+      "inject": "alarm_summary timeout",
+      "expected": "partial，不推断告警导致减产",
+      "s7": "FL-04"
+    },
+    {
+      "id": "U3-forbidden",
+      "inject": "part_details outside permitted scope",
+      "expected": "禁止发起详情查询，不返回未授权数据",
+      "s7": "AC-02"
+    }
+  ]
+}

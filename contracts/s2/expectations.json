@@ -1,0 +1,267 @@
+{
+  "id": "FM-001@1.1",
+  "cases": [
+    {
+      "tool": "production_summary",
+      "path": "/sample-api/shift/totals",
+      "params": {
+        "date": "2026-06-02",
+        "shiftId": 1,
+        "locationId": "DM-02"
+      },
+      "expected": {
+        "hasData": true,
+        "partCount": 500,
+        "planCount": 600,
+        "okCount": 450,
+        "nokCount": 50,
+        "oeeRate": 67.5,
+        "cycleTimeSeconds": 21.6
+      }
+    },
+    {
+      "tool": "production_by_device",
+      "path": "/sample-api/shift/machines",
+      "params": {
+        "date": "2026-06-02",
+        "shiftId": 1,
+        "locationPrefix": "DM-"
+      },
+      "expected": {
+        "total.partCount": 1500,
+        "total.okCount": 1430,
+        "total.nokCount": 70,
+        "total.oeeRate": 79.44,
+        "total.planCount": 1700,
+        "total.cycleTimeSeconds": 24,
+        "items.0.partCount": 1000,
+        "items.1.partCount": 500
+      }
+    },
+    {
+      "tool": "production_trend",
+      "path": "/sample-api/shift/series",
+      "params": {
+        "startDate": "2026-06-01",
+        "endDate": "2026-06-02",
+        "shiftId": 1,
+        "locationId": "DM-02"
+      },
+      "expected": {
+        "items.0.workingDay": "2026-06-01",
+        "items.0.partCount": 600,
+        "items.1.partCount": 500,
+        "items.1.oeeRate": 67.5
+      }
+    },
+    {
+      "tool": "production_records",
+      "path": "/sample-api/visits",
+      "params": {
+        "startDate": "2026-06-02",
+        "endDate": "2026-06-02",
+        "locationId": "DM-02",
+        "limit": 1,
+        "offset": 0
+      },
+      "expected": {
+        "total": 2,
+        "offsets": [
+          0,
+          1
+        ],
+        "received": 2,
+        "duplicates": 0,
+        "total_changed": false,
+        "truncated": false,
+        "rows.0.locationResultUid": "R-702",
+        "rows.1.locationResultUid": "R-701",
+        "rows.1.resultState": "NOK"
+      }
+    },
+    {
+      "tool": "part_details",
+      "path": "/sample-api/units/DEMO-P07/details",
+      "params": {
+        "identNo": "DEMO-P07"
+      },
+      "expected": {
+        "partInfo.identNo": "DEMO-P07",
+        "processInfos.0.locationResultUid": "R-701",
+        "processInfos.0.results.0.resultValue": 10.4,
+        "processInfos.1.results.0.resultValue": 10,
+        "processInfos.1.results.0.unit": "mm"
+      }
+    },
+    {
+      "tool": "alarm_summary",
+      "path": "/sample-api/alerts/ranking",
+      "params": {
+        "startDate": "2026-06-02",
+        "endDate": "2026-06-02",
+        "shiftId": 1,
+        "locationId": "DM-02",
+        "byDevice": true,
+        "limit": 10
+      },
+      "expected": {
+        "items.0.durationSeconds": 600,
+        "items.0.percent": 100,
+        "items.0.count": 2,
+        "items.1.durationSeconds": 300,
+        "items.1.percent": 50,
+        "items.1.count": 3
+      }
+    },
+    {
+      "tool": "production_summary",
+      "path": "/sample-api/shift/totals",
+      "params": {
+        "date": "2026-06-02",
+        "shiftId": 2,
+        "locationId": "DM-01"
+      },
+      "expected": {
+        "hasData": true,
+        "partCount": 0,
+        "oeeRate": null
+      }
+    },
+    {
+      "tool": "production_summary",
+      "path": "/sample-api/shift/totals",
+      "params": {
+        "date": "2026-06-02",
+        "shiftId": 2,
+        "locationId": "DM-02"
+      },
+      "expected": {
+        "hasData": false,
+        "partCount": 0,
+        "oeeRate": null
+      }
+    },
+    {
+      "tool": "production_by_device",
+      "path": "/sample-api/shift/machines",
+      "params": {
+        "date": "2026-06-02",
+        "shiftId": 1
+      },
+      "expected": {
+        "total.partCount": 1507,
+        "total.oeeRate": 79.46,
+        "items.2.locationId": null,
+        "items.2.partCount": 7
+      }
+    },
+    {
+      "tool": "production_by_device",
+      "path": "/sample-api/shift/machines",
+      "params": {
+        "date": "2026-06-02",
+        "shiftId": 3,
+        "locationPrefix": "DM-"
+      },
+      "expected": {
+        "total.partCount": 310,
+        "dateBasis": "working_day",
+        "items.0.locationId": "DM-02"
+      }
+    },
+    {
+      "tool": "production_records",
+      "path": "/sample-api/visits",
+      "params": {
+        "startDate": "2026-06-03",
+        "endDate": "2026-06-03",
+        "locationId": "DM-02",
+        "limit": 10,
+        "offset": 0
+      },
+      "expected": {
+        "total": 1,
+        "rows.0.locationResultUid": "R-703",
+        "rows.0.resultDate": "2026-06-03 00:14:00"
+      }
+    },
+    {
+      "tool": "production_by_device",
+      "path": "/sample-api/shift/machines",
+      "params": {
+        "date": "2026-06-01",
+        "shiftId": 1,
+        "locationPrefix": "DM-"
+      },
+      "expected": {
+        "total.partCount": 1600,
+        "total.okCount": 1550,
+        "total.oeeRate": 85.57,
+        "items.1.oeeRate": 85.5
+      }
+    },
+    {
+      "tool": "alarm_summary",
+      "path": "/sample-api/alerts/ranking",
+      "params": {
+        "startDate": "2026-06-02",
+        "endDate": "2026-06-02",
+        "shiftId": 1,
+        "locationId": "DM-02",
+        "byDevice": true,
+        "limit": 10,
+        "keyword": "定位"
+      },
+      "expected": {
+        "items.0.durationSeconds": 300,
+        "items.0.percent": 100
+      }
+    }
+  ],
+  "report": {
+    "加工秒": [
+      25200,
+      10800
+    ],
+    "目标秒": [
+      28800,
+      14400
+    ],
+    "产量": [
+      1000,
+      500
+    ],
+    "计划": [
+      1100,
+      600
+    ],
+    "OK": [
+      980,
+      450
+    ],
+    "NOK": [
+      20,
+      50
+    ],
+    "总OEE": 79.44,
+    "计划缺口": 200,
+    "DM-02": [
+      600,
+      500
+    ],
+    "合格占比": [
+      95,
+      90
+    ],
+    "单机OEE": [
+      85.5,
+      67.5
+    ],
+    "过站条数": 2,
+    "唯一件数": 1,
+    "检测值mm": [
+      10.4,
+      10
+    ]
+  }
+}
